@@ -420,81 +420,55 @@ section {
 }
 
 
-/* --- Hero : mise en avant de l'IA opérationnelle --- */
-.hero-ai-panel {
-  width: 100%;
-  max-width: 470px;
-  padding: 2rem;
-  border: 1px solid rgba(224,185,96,0.35);
+/* --- Cartes du hero : domaines d'expertise --- */
+.hero-card-stack {
+  position: relative;
+  width: 380px;
+  height: 420px;
+}
+.hero-card {
+  position: absolute;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.14);
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035));
-  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
-  backdrop-filter: blur(12px);
+  padding: 2rem;
   color: var(--white);
+  transition: transform 0.5s ease;
 }
-.hero-ai-heading {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.4rem;
-  border-bottom: 1px solid rgba(255,255,255,0.14);
+.hero-card:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 320px;
+  z-index: 3;
 }
-.hero-ai-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 48px;
-  border-radius: 14px;
-  background: rgba(200,153,62,0.18);
+.hero-card:nth-child(2) {
+  top: 50px;
+  left: 40px;
+  width: 320px;
+  z-index: 2;
+  opacity: 0.82;
+}
+.hero-card:nth-child(3) {
+  top: 100px;
+  left: 80px;
+  width: 320px;
+  z-index: 1;
+  opacity: 0.68;
+}
+.hero-card h3 {
   color: var(--gold-light);
-  font-size: 1.7rem;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
 }
-.hero-ai-kicker {
-  color: var(--gold-light);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
+.hero-card p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
 }
-.hero-ai-heading h2 {
-  color: var(--white);
-  font-family: 'Inter', sans-serif;
-  font-size: 1.35rem;
-  margin-top: 0.2rem;
-}
-.hero-ai-usecases { padding: 0.6rem 0; }
-.hero-ai-usecase {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.09);
-}
-.hero-ai-usecase:last-child { border-bottom: 0; }
-.hero-ai-usecase > span {
-  color: var(--gold-light);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-.hero-ai-usecase strong {
-  display: block;
-  color: var(--white);
-  font-size: 0.95rem;
-}
-.hero-ai-usecase small {
-  display: block;
-  color: rgba(255,255,255,0.65);
-  font-size: 0.78rem;
-  line-height: 1.45;
-}
-.hero-ai-footnote {
-  margin-top: 0.8rem;
-  color: rgba(255,255,255,0.62);
-  font-size: 0.78rem;
-  line-height: 1.5;
+.hero-card .card-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
 }
 
 /* --- Buttons --- */
@@ -1361,8 +1335,11 @@ section {
   .hero-stat .label { font-size: 0.7rem; }
   .hero-buttons { flex-direction: column; align-items: center; }
   .hero-buttons .btn { width: 100%; justify-content: center; text-align: center; }
-  .hero-ai-panel { padding: 1.5rem; text-align: left; }
-  .hero-ai-heading h2 { font-size: 1.15rem; }
+  .hero-card-stack { width: 100%; max-width: 380px; height: auto; display: grid; gap: 0.8rem; }
+  .hero-card, .hero-card:nth-child(1), .hero-card:nth-child(2), .hero-card:nth-child(3) { position: relative; top: auto; left: auto; width: 100%; opacity: 1; padding: 1.3rem; text-align: left; }
+  .hero-card .card-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .hero-card h2 { font-size: 1.1rem; }
+  .hero-card p { font-size: 0.85rem; }
 
   /* Grids mobile */
   .formations-grid { grid-template-columns: 1fr; }
