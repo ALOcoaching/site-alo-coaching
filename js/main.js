@@ -95,17 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     showSlide(0);
   }
-  // --- Contact form (Netlify) ---
-  const contactForm = document.querySelector('.contact-form form');
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      const btn = contactForm.querySelector('button[type="submit"]');
-      if (btn) {
-        btn.textContent = 'Envoi en cours...';
-        btn.disabled = true;
-      }
-    });
-  }
+  // Les formulaires sont gérés par js/forms.js (état, succès et erreurs accessibles).
 
   // --- Smooth scroll for anchor links ---
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
