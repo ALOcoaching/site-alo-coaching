@@ -49,3 +49,12 @@ jobs:
       - name: Publier la prévisualisation
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Vérifier la prévisualisation publiée
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -e
+          for path in index.html formations.html blog.html blog-article-5.html blog-article-6.html css/style.css js/main.js img/logo-alo.png; do
+            echo "Vérification : ${PAGE_URL}${path}"
+            curl --fail --silent --show-error --location --retry 8 --retry-delay 5 "${PAGE_URL}${path}" -o /dev/null
+          done
