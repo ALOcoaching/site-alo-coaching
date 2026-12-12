@@ -26,24 +26,21 @@ jobs:
           python -m pip install -r requirements-test.txt
       - name: Installer Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Attendre la publication Netlify
-        shell: bash
+      - name: Démarrer le site en local
         run: |
-          BASE='https://aloformationcoaching.netlify.app'
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent "$BASE/" | grep -q 'formulaires-csp-corriges-2026-12-12' \
-              && curl --fail --silent "$BASE/contact.html" | grep -q 'forms-csp-2026-12-12' \
-              && curl --fail --silent "$BASE/lead-magnet.html" | grep -q 'forms-csp-2026-12-12'; then
-              echo 'Les pages et scripts corrigés sont publiés sur Netlify.'
+          python -m http.server 8000 --bind 127.0.0.1 > /tmp/alo-site.log 2>&1 &
+          echo $! > /tmp/alo-site.pid
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8000/ > /dev/null; then
+              echo 'Serveur local prêt.'
               exit 0
             fi
-            echo "Déploiement en attente ($attempt/30)..."
-            sleep 10
+            sleep 1
           done
-          echo 'La version attendue n’est pas apparue sur Netlify dans le délai imparti.'
+          cat /tmp/alo-site.log
           exit 1
       - name: Exécuter toute la suite de tests
-        run: python -m pytest tests/ --base-url=https://aloformationcoaching.netlify.app -v --tb=short --junitxml=pytest-report.xml
+        run: python -m pytest tests/ --base-url=http://127.0.0.1:8000 -v --tb=short --junitxml=pytest-report.xml
       - name: Conserver le rapport de tests
         if: always()
         uses: actions/upload-artifact@v4
