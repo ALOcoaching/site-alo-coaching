@@ -51,3 +51,18 @@ def test_mobile_contact_form_usable(page, base_url):
     expect(form).to_be_visible()
     submit_btn = page.locator("button[type='submit']")
     expect(submit_btn).to_be_visible()
+
+def test_mobile_hero_carousel_controls_and_loop(page, base_url):
+    """Sur mobile, les flèches restent visibles et la navigation boucle."""
+    page.set_viewport_size(MOBILE_VIEWPORT)
+    page.goto(f"{base_url}/")
+    previous = page.locator("[data-carousel-prev]")
+    next_button = page.locator("[data-carousel-next]")
+    expect(previous).to_be_visible()
+    expect(next_button).to_be_visible()
+    for _ in range(3):
+        next_button.click()
+    active = page.locator(".hero-card.is-active")
+    expect(active).to_be_visible()
+    assert "ia" in active.inner_text().lower()
+    assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth + 5')
