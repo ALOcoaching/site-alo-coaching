@@ -101,15 +101,7 @@ section {
   margin-bottom: 3.5rem;
 }
 
-.section-header h2::after {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: var(--gold);
-  margin: 1rem auto 0;
-  border-radius: 2px;
-}
+/* Les titres de section restent volontairement sans soulignement décoratif. */
 
 /* --- Navigation --- */
 .navbar {
@@ -632,7 +624,7 @@ section {
 }
 .bg-navy h2, .bg-navy h3 { color: var(--white); }
 .bg-navy .section-subtitle { color: rgba(255,255,255,0.7); }
-.bg-navy .section-header h2::after { background: var(--gold); }
+
 
 /* --- Cartes formations --- */
 .formations-grid {
@@ -667,15 +659,15 @@ section {
 
 .formation-card-header .card-level {
   display: inline-block;
-  background: rgba(200, 153, 62, 0.2);
-  border: 1px solid rgba(200, 153, 62, 0.4);
   color: var(--gold-light);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.2rem 0.7rem;
-  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1.1px;
   margin-bottom: 0.8rem;
 }
 
@@ -705,24 +697,17 @@ section {
 }
 
 .formation-card-body ul {
-  list-style: none;
+  list-style: disc;
+  padding-left: 1.1rem;
 }
 
 .formation-card-body ul li {
   font-size: 0.88rem;
   color: var(--text);
   padding: 0.35rem 0;
-  padding-left: 1.5rem;
-  position: relative;
 }
 
-.formation-card-body ul li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: var(--gold);
-  font-weight: 700;
-}
+
 
 .formation-card-footer {
   padding: 1.2rem 2rem;
