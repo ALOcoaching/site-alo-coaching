@@ -82,3 +82,15 @@ def test_canonical_or_og_tags(page, base_url):
     page.goto(f"{base_url}/")
     og_title = page.locator("meta[property='og:title']")
     assert og_title.count() >= 1, "og:title manquant"
+
+
+def test_core_pages_have_canonical_url(page, base_url):
+    """Les pages stratégiques déclarent leur URL canonique de production."""
+    for path in ["/", "/formations.html", "/coaching.html", "/a-propos.html",
+                 "/contact.html", "/blog.html", "/blog-article-5.html", "/blog-article-6.html"]:
+        page.goto(f"{base_url}{path}")
+        canonical = page.locator("link[rel='canonical']")
+        assert canonical.count() == 1, f"{path}: URL canonique manquante ou dupliquée"
+        href = canonical.get_attribute("href") or ""
+        assert href.startswith("https://aloformationcoaching.netlify.app/"), \
+            f"{path}: URL canonique inattendue: {href}"
