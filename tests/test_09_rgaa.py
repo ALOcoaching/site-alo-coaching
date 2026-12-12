@@ -358,3 +358,14 @@ def test_rgaa_10_7_focus_visible(page, base_url):
     )
     assert has_visible_focus, \
         f"Focus invisible sur <{outline['tag']}> : outline={outline['outline']}, box-shadow={outline['boxShadow']}"
+
+def test_hero_carousel_controls_have_accessible_names(page, base_url):
+    """Les commandes du carrousel sont nommées et utilisables au clavier."""
+    page.goto(f"{base_url}/")
+    previous = page.locator("[data-carousel-prev]")
+    next_button = page.locator("[data-carousel-next]")
+    expect(previous).to_have_attribute("aria-label", "Carte précédente")
+    expect(next_button).to_have_attribute("aria-label", "Carte suivante")
+    next_button.focus()
+    page.keyboard.press("Enter")
+    assert "management de projet" in page.locator(".hero-card.is-active").inner_text().lower()
