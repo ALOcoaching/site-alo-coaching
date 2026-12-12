@@ -12,6 +12,8 @@ PAGES_WITH_SEO = [
     "/a-propos.html",
     "/contact.html",
     "/blog.html",
+    "/blog-article-5.html",
+    "/blog-article-6.html",
     "/faq.html",
 ]
 
