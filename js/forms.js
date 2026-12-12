@@ -17,6 +17,9 @@
       form.style.display = 'none';
       if (titleElement) titleElement.style.display = 'none';
       if (successElement) successElement.style.display = 'block';
+      if (typeof window.aloTrack === 'function') {
+        window.aloTrack(form.id === 'contact-form' ? 'contact_form_success' : 'lead_magnet_success', { form: form.id });
+      }
     } catch (error) {
       window.alert(fallbackMessage);
       if (button) { button.disabled = false; button.textContent = originalLabel; }
