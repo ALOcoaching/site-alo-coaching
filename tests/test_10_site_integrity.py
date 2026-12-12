@@ -93,6 +93,7 @@ def test_conversion_tracking_emits_event(page, base_url):
       document.addEventListener('alo:conversion', event => resolve(event.detail), {once:true});
       const target = document.querySelector('[data-track]');
       if (!target) return resolve(null);
+      target.addEventListener('click', event => event.preventDefault(), {once:true});
       target.click();
     })""")
     assert result and result.get("event"), "Aucun événement de conversion émis"
