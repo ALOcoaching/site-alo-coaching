@@ -74,21 +74,35 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-card-stack">
-          <div class="hero-card">
-            <div class="card-icon">🎯</div>
-            <h2 class="h3">Management de projet</h2>
-            <p>Cadrage, planification, pilotage financier, risques et gestion des projets complexes.</p>
+        <div class="hero-carousel" data-hero-carousel aria-label="Domaines d’expertise">
+          <div class="hero-card-stack">
+            <article class="hero-card is-active" data-slide="0" aria-hidden="false">
+              <div class="card-icon">✦</div>
+              <span class="hero-card-kicker">IA opérationnelle</span>
+              <h2 class="h3">Le projet augmenté par l’IA</h2>
+              <p>Créer ses assistants, préparer les réunions, analyser les risques et éclairer les décisions.</p>
+            </article>
+            <article class="hero-card is-next" data-slide="1" aria-hidden="true">
+              <div class="card-icon">🎯</div>
+              <span class="hero-card-kicker">Expertise projet</span>
+              <h2 class="h3">Management de projet</h2>
+              <p>Cadrage, planification, pilotage financier, risques et gestion des projets complexes.</p>
+            </article>
+            <article class="hero-card is-prev" data-slide="2" aria-hidden="true">
+              <div class="card-icon">🤝</div>
+              <span class="hero-card-kicker">Leadership</span>
+              <h2 class="h3">Leadership & management</h2>
+              <p>Leadership projet, management transversal, animation et mobilisation des équipes.</p>
+            </article>
           </div>
-          <div class="hero-card">
-            <div class="card-icon">🤝</div>
-            <h2 class="h3">Leadership & management</h2>
-            <p>Leadership projet, management transversal, animation et mobilisation des équipes.</p>
-          </div>
-          <div class="hero-card">
-            <div class="card-icon">✦</div>
-            <h2 class="h3">Pratiques augmentées par l’IA</h2>
-            <p>Des usages concrets de l’IA pour préparer, analyser, piloter et décider.</p>
+          <div class="hero-carousel-controls">
+            <button type="button" class="hero-carousel-arrow" data-carousel-prev aria-label="Carte précédente">←</button>
+            <div class="hero-carousel-dots" aria-label="Choisir une carte">
+              <button type="button" class="hero-carousel-dot is-active" data-carousel-to="0" aria-label="Afficher IA opérationnelle" aria-current="true"></button>
+              <button type="button" class="hero-carousel-dot" data-carousel-to="1" aria-label="Afficher management de projet"></button>
+              <button type="button" class="hero-carousel-dot" data-carousel-to="2" aria-label="Afficher leadership et management"></button>
+            </div>
+            <button type="button" class="hero-carousel-arrow" data-carousel-next aria-label="Carte suivante">→</button>
           </div>
         </div>
       </div>
