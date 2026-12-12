@@ -3,6 +3,8 @@
   const submitForm = async (form, successElement, titleElement, fallbackMessage) => {
     const button = form.querySelector('button[type="submit"]');
     const originalLabel = button ? button.textContent : '';
+    const errorElement = form.querySelector('[data-form-error]');
+    if (errorElement) { errorElement.hidden = true; errorElement.textContent = ''; }
     if (button) { button.disabled = true; button.textContent = 'Envoi en cours...'; }
     const params = new URLSearchParams();
     params.append('form-name', form.getAttribute('name') || '');
@@ -17,8 +19,11 @@
       form.style.display = 'none';
       if (titleElement) titleElement.style.display = 'none';
       if (successElement) successElement.style.display = 'block';
+      if (typeof window.aloTrack === 'function') {
+        window.aloTrack(form.id === 'contact-form' ? 'contact_form_success' : 'lead_magnet_success', { form: form.id });
+      }
     } catch (error) {
-      window.alert(fallbackMessage);
+      if (errorElement) { errorElement.textContent = fallbackMessage; errorElement.hidden = false; }
       if (button) { button.disabled = false; button.textContent = originalLabel; }
     }
   };
