@@ -138,7 +138,6 @@ def test_merci_page_fr(page, base_url):
 def test_contact_form_server_error_restores_submit_button(page, base_url):
     """Une réponse serveur en erreur ne doit pas afficher un faux succès."""
     page.add_init_script("window.fetch = async () => new Response('Erreur', { status: 500 });")
-    page.on("dialog", lambda dialog: dialog.accept())
     page.goto(f"{base_url}/contact.html")
     page.fill("[name='prenom']", "Test")
     page.fill("[name='nom']", "Erreur")
@@ -148,4 +147,5 @@ def test_contact_form_server_error_restores_submit_button(page, base_url):
     button = page.locator("#contact-form button[type='submit']")
     button.click()
     expect(button).to_be_enabled(timeout=5000)
+    expect(page.locator("[data-form-error]")).to_be_visible()
     expect(page.locator("#form-success")).not_to_be_visible()
