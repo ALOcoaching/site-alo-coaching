@@ -10,7 +10,8 @@ def test_hero_title(page, base_url):
     page.goto(f"{base_url}/")
     h1 = page.locator("h1")
     expect(h1).to_be_visible()
-    assert "chef" in h1.inner_text().lower() or "projet" in h1.inner_text().lower()
+    title = h1.inner_text().lower()
+    assert "projet" in title and "leadership" in title and "ia" in title
 
 
 def test_hero_cta_buttons(page, base_url):
@@ -46,3 +47,42 @@ def test_no_english_on_homepage(page, base_url):
     english_markers = ["thank you", "submit", "click here", "read more", "learn more"]
     for marker in english_markers:
         assert marker not in body_text, f"Texte anglais détecté : '{marker}'"
+
+def test_hero_carousel_first_card_is_ia(page, base_url):
+    """La première carte du hero met en avant l’IA opérationnelle."""
+    page.goto(f"{base_url}/")
+    first_card = page.locator(".hero-card.is-active")
+    expect(first_card).to_be_visible()
+    assert "ia" in first_card.inner_text().lower()
+
+
+def test_hero_carousel_next_loops_after_last_card(page, base_url):
+    """La flèche suivante revient à la première carte après la troisième."""
+    page.goto(f"{base_url}/")
+    next_button = page.locator("[data-carousel-next]")
+    for expected in ["Management de projet", "Leadership & management", "Le projet augmenté par l’IA"]:
+        next_button.click()
+        active = page.locator(".hero-card.is-active")
+        expect(active).to_be_visible()
+        assert expected.lower() in active.inner_text().lower()
+
+
+def test_hero_carousel_previous_loops_before_first_card(page, base_url):
+    """La flèche précédente revient à la troisième carte depuis la première."""
+    page.goto(f"{base_url}/")
+    page.locator("[data-carousel-prev]").click()
+    active = page.locator(".hero-card.is-active")
+    expect(active).to_be_visible()
+    assert "leadership" in active.inner_text().lower()
+
+
+def test_hero_carousel_dots_select_each_card(page, base_url):
+    """Chaque indicateur permet de sélectionner directement sa carte."""
+    page.goto(f"{base_url}/")
+    expected = ["ia", "management de projet", "leadership"]
+    for index, keyword in enumerate(expected):
+        page.locator("[data-carousel-to='{}']".format(index)).click()
+        active = page.locator(".hero-card.is-active")
+        expect(active).to_be_visible()
+        assert keyword in active.inner_text().lower()
+        assert page.locator("[data-carousel-to='{}']".format(index)).get_attribute("aria-current") == "true"
