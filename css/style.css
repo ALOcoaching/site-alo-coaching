@@ -224,7 +224,7 @@ section {
 }
 
 /* LinkedIn : lien de navigation visible et identifiable. */
-.nav-links a.nav-linkedin {
+.nav-linkedin {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -237,9 +237,9 @@ section {
   background: rgba(200, 153, 62, 0.10);
   flex: 0 0 auto;
 }
-.nav-links a.nav-linkedin svg { width: 21px; height: 21px; display: block; }
-.nav-links a.nav-linkedin::after { display: none; }
-.nav-links a.nav-linkedin:hover {
+.nav-linkedin svg { width: 21px; height: 21px; display: block; }
+.nav-linkedin::after { display: none; }
+.nav-linkedin:hover {
   color: var(--white);
   background: var(--gold-dark);
   border-color: var(--gold-light);
