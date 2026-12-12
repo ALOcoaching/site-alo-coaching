@@ -1,0 +1,51 @@
+name: Tests du site ALO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playwright:
+    name: Tests navigateur (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les dépendances de test
+        run: python -m pip install --upgrade pip pytest pytest-playwright
+      - name: Installer Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Attendre la publication Netlify
+        shell: bash
+        run: |
+          URL='https://aloformationcoaching.netlify.app/'
+          MARKER='carousel-sobre-2026-12-12'
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent "$URL" | grep -q "$MARKER"; then
+              echo 'La dernière version est publiée sur Netlify.'
+              exit 0
+            fi
+            echo "Déploiement en attente ($attempt/30)..."
+            sleep 10
+          done
+          echo 'La version attendue n’est pas apparue sur Netlify dans le délai imparti.'
+          exit 1
+      - name: Exécuter toute la suite de tests
+        run: python -m pytest tests/ --base-url=https://aloformationcoaching.netlify.app -v --tb=short --junitxml=pytest-report.xml
+      - name: Conserver le rapport de tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests-playwright
+          path: pytest-report.xml
+          if-no-files-found: ignore
+          retention-days: 14
