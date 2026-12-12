@@ -86,3 +86,8 @@ def test_hero_carousel_dots_select_each_card(page, base_url):
         expect(active).to_be_visible()
         assert keyword in active.inner_text().lower()
         assert page.locator("[data-carousel-to='{}']".format(index)).get_attribute("aria-current") == "true"
+
+def test_hero_carousel_has_no_decorative_icons(page, base_url):
+    """Le carrousel du hero reste sobre, sans pictogrammes décoratifs."""
+    page.goto(f"{base_url}/")
+    assert page.locator("[data-hero-carousel] .card-icon").count() == 0
