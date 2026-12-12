@@ -54,6 +54,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --- Hero expertise carousel ---
+  const heroCarousel = document.querySelector('[data-hero-carousel]');
+  if (heroCarousel) {
+    const slides = Array.from(heroCarousel.querySelectorAll('[data-slide]'));
+    const dots = Array.from(heroCarousel.querySelectorAll('[data-carousel-to]'));
+    let activeIndex = 0;
+
+    const showSlide = (nextIndex) => {
+      activeIndex = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        const offset = (index - activeIndex + slides.length) % slides.length;
+        slide.classList.toggle('is-active', offset === 0);
+        slide.classList.toggle('is-next', offset === 1);
+        slide.classList.toggle('is-prev', offset === slides.length - 1);
+        slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
+      });
+      dots.forEach((dot, index) => {
+        const isActive = index === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        if (isActive) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    const previous = heroCarousel.querySelector('[data-carousel-prev]');
+    const next = heroCarousel.querySelector('[data-carousel-next]');
+    if (previous) previous.addEventListener('click', () => showSlide(activeIndex - 1));
+    if (next) next.addEventListener('click', () => showSlide(activeIndex + 1));
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => showSlide(Number(dot.dataset.carouselTo)));
+    });
+    showSlide(0);
+  }
+
   // --- Contact form (Netlify) ---
   const contactForm = document.querySelector('.contact-form form');
   if (contactForm) {
