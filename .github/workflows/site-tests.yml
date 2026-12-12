@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           URL='https://aloformationcoaching.netlify.app/'
-          MARKER='carousel-sobre-2026-12-12'
+          MARKER='formulaires-csp-corriges-2026-12-12'
           for attempt in $(seq 1 30); do
             if curl --fail --silent "$URL" | grep -q "$MARKER"; then
               echo 'La dernière version est publiée sur Netlify.'
