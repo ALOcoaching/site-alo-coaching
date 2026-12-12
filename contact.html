@@ -196,34 +196,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script>
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var form = e.target;
-      var params = new URLSearchParams();
-      params.append('form-name', 'contact');
-      var inputs = form.querySelectorAll('input, textarea, select');
-      inputs.forEach(function(input) {
-        if (input.name && input.type !== 'hidden' && input.type !== 'submit') {
-          params.append(input.name, input.value);
-        }
-      });
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString()
-      }).then(function(response) {
-        if (response.ok) {
-          form.style.display = 'none';
-          document.getElementById('form-title').style.display = 'none';
-          document.getElementById('form-success').style.display = 'block';
-        } else {
-          alert('Erreur lors de l\'envoi. Veuillez réessayer ou me contacter au 06 80 92 32 59.');
-        }
-      }).catch(function() {
-        alert('Erreur lors de l\'envoi. Veuillez réessayer ou me contacter au 06 80 92 32 59.');
-      });
-    });
-  </script>
+  <script src="js/forms.js?v=1"></script>
 </body>
 </html>
