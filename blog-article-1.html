@@ -53,7 +53,7 @@
         </div>
         <div class="article-meta">
           <span class="article-date">18 mars 2026</span>
-          <span class="article-reading-time">⏱️ 7 min de lecture</span>
+          <span class="article-reading-time">⏱ 7 min de lecture</span>
           <span class="article-category">Bonnes pratiques</span>
         </div>
         <h1>Les 10 erreurs qui paralysent les chefs de projet</h1>
@@ -68,15 +68,15 @@
           <h2>Erreur #1 : Ne pas bien cadrer le projet</h2>
           <p>La première erreur, et la plus coûteuse, c'est de démarrer sans périmètre clair. Beaucoup de chefs de projet acceptent un besoin flou, pensant clarifier en route.</p>
           <p><strong>Résultat :</strong> dérive de scope, changements incessants, client insatisfait.</p>
-          <p><strong>La solution :</strong> Consacrer 20% du temps du projet au cadrage : clarifier le "quoi", le "combien", le "quand". Un bon cadrage économise 50% des problèmes.</p>
+          <p><strong>La solution :</strong> Consacrer 20% du temps du projet au cadrage : clarifier le "quoi", le "combien", le "quand". Un cadrage partagé réduit les incompréhensions et les changements tardifs.</p>
         </section>
 
         <section>
-          <h2>Erreur #2 : Mal estimer les charges (sans appliquer les bons coefficients)</h2>
-          <p>Les estimations optimistes sont la plaie de la gestion de projet. Un expert technique dit "3 jours", ça devient 2 semaines en réalité (facteur réel : 4-5x).</p>
+          <h2>Erreur 2 : Sous-estimer la charge</h2>
+          <p>Les estimations optimistes sont la plaie de la gestion de projet. Un expert technique dit "3 jours", ça devient 2 semaines en réalité (le temps réellement nécessaire peut être bien supérieur à l'estimation initiale).</p>
           <p><strong>Pourquoi :</strong> Cela inclut les imprévus, les réunions, les blocages, les tests, l'intégration, les corrections.</p>
           
-          <h4>📊 La formule des abaques de charge</h4>
+          <h4> La formule des abaques de charge</h4>
           <p>Voici ce qu'on observe en pratique (coefficient de passage DEV → <strong>Charge vendue client</strong>) :</p>
           <ul style="margin:1rem 0; padding-left:2rem;">
             <li><strong>Dev seul (cas rare) :</strong> Coefficient 2,2x → Exemple : 5j de dev = 11j facturés (tests unitaires, intégration)</li>
@@ -85,9 +85,9 @@
           </ul>
           
           <p><strong>Exemple concret :</strong></p>
-          <p>Client commande : "Développer une API REST pour 50k€". L'équipe estime 20 jours de dev. Avec coeff 2,4x, la <strong>vraie charge = 48 jours</strong> (dev + TU + recette + intégration). À 750€/j → Budget réel = 36k€. Margin = 14k€ ✓</p>
+          <p>Client commande : "Développer une API REST pour 50k€". L'équipe estime 20 jours de dev. Avec coeff 2,4x, la <strong>vraie charge = 48 jours</strong> (dev + TU + recette + intégration). À 750€/j → Budget réel = 36k€. Marge théorique : 14 k€ </p>
           
-          <p><strong>La solution :</strong> Toujours appliquer le coefficient (2,2-2,6 selon le contexte). Demander à l'équipe : "C'est quoi le coeff sur ce projet ?" Ajouter 10-15% supplément pour les risques non identifiés.</p>
+          <p><strong>La solution :</strong> Ne pas appliquer un coefficient unique à tous les projets : distinguer les activités à réaliser, puis confronter l’estimation aux retours d’expérience de l’équipe. Demander à l'équipe : "C'est quoi le coeff sur ce projet ?" Ajouter 10-15% supplément pour les risques non identifiés.</p>
         </section>
 
         <section>
@@ -105,11 +105,11 @@
         </section>
 
         <section>
-          <h2>Erreur #5 : Ne pas piloter le budget (sans les bonnes métriques)</h2>
+          <h2>Erreur 5 : Ne pas suivre le budget</h2>
           <p>Trop de chefs de projet ne regardent le budget que à la fin. "On verra bien."</p>
-          <p><strong>Résultat :</strong> Dépassement de 20-40% sans pouvoir le justifier.</p>
+          <p><strong>Résultat :</strong> Le budget peut dériver sans que l'équipe ait identifié assez tôt les causes.</p>
           
-          <h4>📈 Les 4 métriques essentielles de suivi budgétaire</h4>
+          <h4> Les 4 métriques essentielles de suivi budgétaire</h4>
           <ul style="margin:1rem 0; padding-left:2rem;">
             <li><strong>Coût réalisé (CR) :</strong> Heures travaillées × TJ (Taux Journalier)</li>
             <li><strong>Coût budgété (CB) :</strong> Budget prévu selon l'abaque du projet</li>
@@ -127,7 +127,7 @@
                 <th scope="col" style="padding:0.8rem; border:1px solid #ddd; text-align:left;">Coût réalisé</th>
                 <th scope="col" style="padding:0.8rem; border:1px solid #ddd; text-align:left;">% avancement</th>
                 <th scope="col" style="padding:0.8rem; border:1px solid #ddd; text-align:left;">Variance</th>
-                <th scope="col" style="padding:0.8rem; border:1px solid #ddd; text-align:left;">Status</th>
+                <th scope="col" style="padding:0.8rem; border:1px solid #ddd; text-align:left;">Statut</th>
               </tr>
             </thead>
             <tbody>
@@ -137,7 +137,7 @@
               <td style="padding:0.8rem; border:1px solid #ddd;">36 000€</td>
               <td style="padding:0.8rem; border:1px solid #ddd;">45%</td>
               <td style="padding:0.8rem; border:1px solid #ddd; color:green;">+2 000€</td>
-              <td style="padding:0.8rem; border:1px solid #ddd;">✓ Ok</td>
+              <td style="padding:0.8rem; border:1px solid #ddd;"> Ok</td>
             </tr>
             <tr>
               <td style="padding:0.8rem; border:1px solid #ddd;">Février</td>
@@ -145,7 +145,7 @@
               <td style="padding:0.8rem; border:1px solid #ddd;">42 000€</td>
               <td style="padding:0.8rem; border:1px solid #ddd;">70%</td>
               <td style="padding:0.8rem; border:1px solid #ddd; color:red;">-4 000€</td>
-              <td style="padding:0.8rem; border:1px solid #ddd; color:red;">⚠️ Alert</td>
+              <td style="padding:0.8rem; border:1px solid #ddd; color:red;"> Alerte</td>
             </tr>
             </tbody>
           </table>
@@ -187,17 +187,17 @@
         <section class="article-conclusion">
           <h3>Résumé : Les règles fondamentales</h3>
           <ul>
-            <li>✅ <strong>Bien cadrer</strong> dès le départ</li>
-            <li>✅ <strong>Estimer réaliste</strong> avec buffer</li>
-            <li>✅ <strong>Identifier les risques</strong> et prévoir des plans B</li>
-            <li>✅ <strong>Communiquer</strong> tôt et souvent</li>
-            <li>✅ <strong>Piloter le budget</strong> mois par mois</li>
-            <li>✅ <strong>Mesurer la valeur</strong>, pas juste les heures occupées</li>
-            <li>✅ <strong>Adapter la méthode</strong> à la réalité</li>
-            <li>✅ <strong>Gérer les conflits</strong> explicitement</li>
-            <li>✅ <strong>Capitaliser</strong> sur les apprentissages</li>
+            <li> <strong>Bien cadrer</strong> dès le départ</li>
+            <li> <strong>Estimer réaliste</strong> avec buffer</li>
+            <li> <strong>Identifier les risques</strong> et prévoir des plans B</li>
+            <li> <strong>Communiquer</strong> tôt et souvent</li>
+            <li> <strong>Piloter le budget</strong> mois par mois</li>
+            <li> <strong>Mesurer la valeur</strong>, pas juste les heures occupées</li>
+            <li> <strong>Adapter la méthode</strong> à la réalité</li>
+            <li> <strong>Gérer les conflits</strong> explicitement</li>
+            <li> <strong>Capitaliser</strong> sur les apprentissages</li>
           </ul>
-          <p>Ces 9 points résument 30 ans d'expérience. Les appliquer transforme un projet "normal" en projet réussi.</p>
+          <p>Ces repères sont issus de situations rencontrées sur le terrain. Ils ne remplacent pas le jugement du chef de projet : ils aident à poser les bonnes questions au bon moment.</p>
         </section>
 
         <!-- CTA Post-article -->
