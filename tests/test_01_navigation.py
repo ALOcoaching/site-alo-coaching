@@ -19,6 +19,8 @@ PAGES = [
     ("/blog-article-2.html", "offshore"),
     ("/blog-article-3.html", "portfolio"),
     ("/blog-article-4.html", "interculturel"),
+    ("/blog-article-5.html", "prompt"),
+    ("/blog-article-6.html", "coaching"),
     ("/faq.html", "FAQ"),
     ("/temoignages.html", "moignages"),
     ("/forfait-it.html", "Forfait"),
