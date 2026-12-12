@@ -66,27 +66,20 @@ def test_contact_success_message_fr(page, base_url):
 
 def test_contact_form_submit_ajax(page, base_url):
     """Soumettre le formulaire contact en AJAX doit afficher le message FR."""
+    page.add_init_script("window.fetch = async () => new Response('OK', { status: 200 });")
     page.goto(f"{base_url}/contact.html")
-
-    # Intercepter le POST pour ne pas envoyer réellement
-    page.route("**/*", lambda route: route.fulfill(status=200, body="OK")
-               if route.request.method == "POST" else route.continue_())
-
     page.fill("[name='prenom']", "Test")
     page.fill("[name='nom']", "Playwright")
     page.fill("[name='email']", "test@test.com")
+    page.select_option("[name='sujet']", label="Formation Sur Mesure")
     page.fill("[name='message']", "Test automatisé")
     page.click("button[type='submit']")
-
-    # le message de succès doit apparaître
     success = page.locator("#form-success")
     expect(success).to_be_visible(timeout=5000)
     assert "envoy" in success.inner_text().lower() or "merci" in success.inner_text().lower()
+    assert page.url.endswith("/contact.html")
 
 
-# ══════════════════════════════════════════════════════════════
-# Formulaire Lead Magnet
-# ══════════════════════════════════════════════════════════════
 def test_leadmagnet_form_exists(page, base_url):
     """Le formulaire lead-magnet doit exister."""
     page.goto(f"{base_url}/lead-magnet.html")
@@ -120,24 +113,18 @@ def test_leadmagnet_success_message_fr(page, base_url):
 
 
 def test_leadmagnet_form_submit_ajax(page, base_url):
-    """Soumettre le lead-magnet en AJAX doit afficher le succès FR."""
+    """Soumettre le lead-magnet en AJAX affiche le succès sans envoi réel."""
+    page.add_init_script("window.fetch = async () => new Response('OK', { status: 200 });")
     page.goto(f"{base_url}/lead-magnet.html")
-
-    page.route("**/*", lambda route: route.fulfill(status=200, body="OK")
-               if route.request.method == "POST" else route.continue_())
-
     page.fill("[name='firstname']", "Test")
     page.fill("[name='lastname']", "Auto")
     page.fill("[name='email']", "test@test.com")
     page.click("button[type='submit']")
-
     success = page.locator("#lead-form-success")
     expect(success).to_be_visible(timeout=5000)
+    assert page.url.endswith("/lead-magnet.html")
 
 
-# ══════════════════════════════════════════════════════════════
-# Page merci.html (fallback)
-# ══════════════════════════════════════════════════════════════
 def test_merci_page_fr(page, base_url):
     """La page merci.html doit être entièrement en français."""
     page.goto(f"{base_url}/merci.html")
