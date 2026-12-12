@@ -60,34 +60,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const slides = Array.from(heroCarousel.querySelectorAll('[data-slide]'));
     const dots = Array.from(heroCarousel.querySelectorAll('[data-carousel-to]'));
     let activeIndex = 0;
-
-    const showSlide = (nextIndex) => {
-      activeIndex = (nextIndex + slides.length) % slides.length;
-      slides.forEach((slide, index) => {
-        const offset = (index - activeIndex + slides.length) % slides.length;
+    const normalizeIndex = (index) => {
+      if (!slides.length) return 0;
+      return ((index % slides.length) + slides.length) % slides.length;
+    };
+    const showSlide = (index) => {
+      if (!slides.length) return;
+      activeIndex = normalizeIndex(index);
+      slides.forEach((slide, slideIndex) => {
+        const offset = normalizeIndex(slideIndex - activeIndex);
         slide.classList.toggle('is-active', offset === 0);
         slide.classList.toggle('is-next', offset === 1);
         slide.classList.toggle('is-prev', offset === slides.length - 1);
         slide.setAttribute('aria-hidden', offset === 0 ? 'false' : 'true');
       });
-      dots.forEach((dot, index) => {
-        const isActive = index === activeIndex;
+      dots.forEach((dot, dotIndex) => {
+        const isActive = dotIndex === activeIndex;
         dot.classList.toggle('is-active', isActive);
         if (isActive) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
+      heroCarousel.dataset.activeIndex = String(activeIndex);
     };
-
-    const previous = heroCarousel.querySelector('[data-carousel-prev]');
-    const next = heroCarousel.querySelector('[data-carousel-next]');
-    if (previous) previous.addEventListener('click', () => showSlide(activeIndex - 1));
-    if (next) next.addEventListener('click', () => showSlide(activeIndex + 1));
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => showSlide(Number(dot.dataset.carouselTo)));
+    // Délégation d'événements : les contrôles restent actifs quel que soit l'index.
+    heroCarousel.addEventListener('click', (event) => {
+      const control = event.target.closest('[data-carousel-prev], [data-carousel-next], [data-carousel-to]');
+      if (!control || !heroCarousel.contains(control)) return;
+      if (control.hasAttribute('data-carousel-prev')) showSlide(activeIndex - 1);
+      else if (control.hasAttribute('data-carousel-next')) showSlide(activeIndex + 1);
+      else {
+        const targetIndex = Number(control.dataset.carouselTo);
+        if (Number.isInteger(targetIndex)) showSlide(targetIndex);
+      }
     });
     showSlide(0);
   }
-
   // --- Contact form (Netlify) ---
   const contactForm = document.querySelector('.contact-form form');
   if (contactForm) {
