@@ -78,6 +78,7 @@ def test_blog_lists_articles_five_and_six(page, base_url):
     [
         ("blog-article-5.html", ("DIALOG", "risques", "chef de projet")),
         ("blog-article-6.html", ("posture", "confidentialité", "partenariat")),
+        ("blog-article-7.html", ("psychologue", "consultant", "formateur", "coach", "manager")),
     ],
 )
 def test_new_articles_have_expected_content(page, base_url, filename, expected_terms):
