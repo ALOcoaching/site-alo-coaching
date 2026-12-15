@@ -26,12 +26,23 @@ def test_formations_have_duration(page, base_url):
 # Coaching
 # ══════════════════════════════════════════════════════════════
 def test_coaching_page_content(page, base_url):
-    """La page coaching doit mentionner les offres clés."""
+    """La page coaching doit présenter la démarche professionnelle et le processus ICI."""
     page.goto(f"{base_url}/coaching.html")
     content = page.content().lower()
-    assert "coaching" in content
-    assert "individuel" in content or "collectif" in content or "session" in content
-
+    assert "coaching professionnel" in content
+    assert "problématique du client" in content
+    assert "objectif de séance" in content
+    assert "plan d’actions" in content or "plan d'action" in content
+    for step in (
+        "clarifier la situation",
+        "comprendre les enjeux",
+        "faire émerger le désir",
+        "définir l’objectif",
+        "explorer les options",
+        "bâtir un plan d’action",
+        "s’engager",
+    ):
+        assert step in content, f"Étape ICI manquante : {step}"
 
 # ══════════════════════════════════════════════════════════════
 # À propos
