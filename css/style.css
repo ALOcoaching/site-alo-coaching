@@ -1607,3 +1607,118 @@ section {
 .skip-link:focus {
   top: 0;
 }
+
+/* --- Processus de coaching ICI : phases et étapes --- */
+.ici-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-top: 2rem;
+}
+.ici-phase {
+  min-width: 0;
+  padding: 1.6rem 1.5rem;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,.055);
+  display: flex;
+  flex-direction: column;
+}
+.ici-phase-header {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  min-height: 76px;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+.ici-phase-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.ici-phase-label {
+  margin: 0 0 .15rem;
+  color: var(--gold-light);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.bg-navy .ici-phase-header h3 {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.13rem;
+  line-height: 1.3;
+}
+.ici-steps {
+  list-style: none;
+  counter-reset: none;
+  margin: 0;
+  padding: 0;
+}
+.ici-steps li {
+  position: relative;
+  padding: 0 0 1.05rem 2.25rem;
+  margin: 0 0 1.05rem;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.ici-steps li:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.ici-steps li::before {
+  content: counter(list-item, decimal-leading-zero);
+  position: absolute;
+  top: .05rem;
+  left: 0;
+  color: var(--gold-light);
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.ici-step-title {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--white);
+  font-size: .96rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.bg-navy .ici-steps li p {
+  margin: 0;
+  color: rgba(255,255,255,.76);
+  font-size: .87rem;
+  line-height: 1.6;
+}
+.bg-navy .ici-phase-note {
+  margin: 1rem 0 0;
+  padding: .85rem 1rem;
+  border-left: 2px solid var(--gold);
+  background: rgba(255,255,255,.055);
+  color: rgba(255,255,255,.72);
+  font-size: .82rem;
+  line-height: 1.55;
+}
+.bg-navy .ici-process-note {
+  max-width: 850px;
+  margin: 1.5rem auto 0;
+  color: rgba(255,255,255,.62);
+  font-size: .86rem;
+  text-align: center;
+}
+@media (max-width: 992px) {
+  .ici-phases { grid-template-columns: 1fr; gap: 1rem; }
+  .ici-phase { padding: 1.35rem 1.25rem; }
+  .ici-phase-header { min-height: 0; }
+}
