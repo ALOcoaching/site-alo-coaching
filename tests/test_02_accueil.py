@@ -11,7 +11,9 @@ def test_hero_title(page, base_url):
     h1 = page.locator("h1")
     expect(h1).to_be_visible()
     title = h1.inner_text().lower()
-    assert "projet" in title and "leadership" in title and "ia" in title
+    assert "projet" in title and "pilotent" in title
+    hero_text = page.locator(".hero-text").inner_text().lower()
+    assert "leadership" in hero_text and "ia opérationnelle" in hero_text
 
 
 def test_hero_cta_buttons(page, base_url):
