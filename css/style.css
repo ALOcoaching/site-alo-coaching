@@ -839,13 +839,7 @@ section {
 }
 
 .coaching-image blockquote::before {
-  content: '"';
-  font-size: 4rem;
-  color: var(--gold);
-  position: absolute;
-  top: -1.5rem;
-  left: -0.5rem;
-  opacity: 0.5;
+  content: none;
 }
 
 /* --- Témoignages --- */
