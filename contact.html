@@ -150,6 +150,8 @@
                 <option value="coaching-individuel">Coaching Individuel</option>
                 <option value="coaching-collectif">Coaching Collectif</option>
                 <option value="formation-sur-mesure">Formation Sur Mesure</option>
+                <option value="organisme-formation">Intervention pour un organisme de formation</option>
+                <option value="entreprise">Formation pour une entreprise (PME, ETI ou grand groupe)</option>
                 <option value="autre">Autre demande</option>
               </select>
             </div>
@@ -203,6 +205,15 @@
 
   <script src="js/analytics.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    (() => {
+      const profil = new URLSearchParams(window.location.search).get('profil');
+      const sujet = document.getElementById('sujet');
+      if (!sujet) return;
+      if (profil === 'organisme') sujet.value = 'organisme-formation';
+      if (profil === 'entreprise') sujet.value = 'entreprise';
+    })();
+  </script>
   <script src="js/forms.js?v=2"></script>
 </body>
 </html>
