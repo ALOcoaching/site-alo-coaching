@@ -94,3 +94,19 @@ def test_footer_present(page, base_url):
     expect(footer).to_be_visible()
     assert "2026" in footer.inner_text()
     assert "ALO" in footer.inner_text()
+
+
+@pytest.mark.parametrize("path, _", PAGES)
+def test_original_brand_logos(page, base_url, path, _):
+    """Les deux logos historiques sont présents et leurs images chargent."""
+    page.goto(f"{base_url}{path}")
+    dark = page.locator("nav .brand-logo-dark img")
+    expect(dark).to_be_visible()
+    assert dark.evaluate("(img) => img.complete && img.naturalWidth > 0")
+    assert dark.get_attribute("src") == "img/logo-alo-noir.png"
+    light = page.locator("footer .footer-logo-img")
+    light.scroll_into_view_if_needed()
+    expect(light).to_be_visible()
+    page.wait_for_function("() => { const img = document.querySelector('footer .footer-logo-img'); return img && img.complete && img.naturalWidth > 0; }")
+    assert light.get_attribute("src") == "img/logo-alo.png"
+    expect(page.locator("head link[rel='icon']")).to_have_attribute("href", "img/logo-alo.png")
