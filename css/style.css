@@ -1785,3 +1785,33 @@ section {
   .nav-logo .logo-text { font-size: 1.05rem; }
   .nav-toggle, .nav-linkedin { flex-shrink: 0; }
 }
+
+/* Portrait et identité visuelle de la page À propos */
+.about-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+.about-identity .about-photo-real {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  background: var(--gray-100);
+}
+.about-photo-real img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-brand-mark {
+  display: block;
+  width: 120px;
+  height: auto;
+  border-radius: 6px;
+}
+@media (max-width: 768px) {
+  .about-identity .about-photo-real { max-width: 240px; }
+  .about-brand-mark { width: 100px; }
+}
