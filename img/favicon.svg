@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#1a2332"/>
-  <text x="16" y="22" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#c8993e">AL</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#102d49"/><path d="M10 52 27 10h10l17 42H43l-5-13H25l-5 13Z M28 31h9l-5-12Z" fill="#fff" fill-rule="evenodd"/><path d="M17 44 43 23l-5-4 17-2-2 17-5-5-29 17Z" fill="#ef8c24"/></svg>

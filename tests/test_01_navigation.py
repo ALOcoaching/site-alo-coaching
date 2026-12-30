@@ -9,7 +9,7 @@ from playwright.sync_api import expect
 # Toutes les pages du site
 # ══════════════════════════════════════════════════════════════
 PAGES = [
-    ("/index.html", "ALO Coaching"),
+    ("/index.html", "ALO Formation"),
     ("/formations.html", "Formations"),
     ("/coaching.html", "Coaching"),
     ("/a-propos.html", "propos"),
@@ -97,16 +97,20 @@ def test_footer_present(page, base_url):
 
 
 @pytest.mark.parametrize("path, _", PAGES)
-def test_original_brand_logos(page, base_url, path, _):
-    """Les deux logos historiques sont présents et leurs images chargent."""
+def test_brand_logos(page, base_url, path, _):
+    """Les deux déclinaisons du logo ALO sont présentes et chargent."""
     page.goto(f"{base_url}{path}")
     dark = page.locator("nav .brand-logo-dark img")
     expect(dark).to_be_visible()
     assert dark.evaluate("(img) => img.complete && img.naturalWidth > 0")
     assert dark.get_attribute("src") == "img/logo-alo-noir.png"
+    assert dark.evaluate("(img) => img.naturalWidth === 680 && img.naturalHeight === 300")
+    expect(page.locator("a.nav-logo")).to_have_attribute("aria-label", "ALO Formation & Coaching — Accueil")
+    assert "ALO Coaching & Formation" not in page.locator("body").inner_text()
     light = page.locator("footer .footer-logo-img")
     light.scroll_into_view_if_needed()
     expect(light).to_be_visible()
     page.wait_for_function("() => { const img = document.querySelector('footer .footer-logo-img'); return img && img.complete && img.naturalWidth > 0; }")
     assert light.get_attribute("src") == "img/logo-alo.png"
-    expect(page.locator("head link[rel='icon']")).to_have_attribute("href", "img/logo-alo.png")
+    assert light.evaluate("(img) => img.naturalWidth === 680 && img.naturalHeight === 300")
+    expect(page.locator("head link[rel='icon']")).to_have_attribute("href", "img/favicon.svg")

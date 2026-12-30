@@ -1,5 +1,5 @@
 """
-Configuration Playwright pour les tests ALO Coaching & Formation.
+Configuration Playwright pour les tests ALO Formation & Coaching.
 Usage:
   pytest tests/ --base-url=https://aloformationcoaching.netlify.app
   pytest tests/ --base-url=http://localhost:8000   (test local)
