@@ -220,20 +220,19 @@ class TestParcoursFAQ:
     def test_faq_ouvre_ferme_questions(self, page, base_url):
         """Les questions FAQ s'ouvrent et se ferment au clic."""
         page.goto(f"{base_url}/faq.html")
-        questions = page.locator(".faq-question, .accordion-header, details summary")
-        assert questions.count() >= 5
-
-        # Ouvrir la première question
-        questions.first.click()
-        page.wait_for_timeout(400)
-
-        # Ouvrir la deuxième
-        questions.nth(1).click()
-        page.wait_for_timeout(400)
-
-        # Les 2 premières sont interactives, le contenu visible augmente
-        visible_text = page.locator("body").inner_text()
-        assert len(visible_text) > 300
+        items = page.locator("details.faq-item")
+        assert items.count() >= 5
+        first, second = items.nth(0), items.nth(1)
+        for item in (first, second):
+            expect(item.locator(".faq-answer")).to_be_hidden()
+            item.locator("summary").click()
+            expect(item.locator(".faq-answer")).to_be_visible()
+        # Les questions restent indépendantes : fermer l'une ne ferme pas l'autre.
+        first.locator("summary").click()
+        expect(first.locator(".faq-answer")).to_be_hidden()
+        expect(second.locator(".faq-answer")).to_be_visible()
+        second.locator("summary").click()
+        expect(second.locator(".faq-answer")).to_be_hidden()
 
     def test_faq_puis_formations(self, page, base_url):
         """Après la FAQ, le visiteur navigue vers formations."""

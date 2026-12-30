@@ -48,6 +48,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rapport-tests-playwright
-          path: pytest-report.xml
+          path: |
+            pytest-report.xml
+            visual-review/
           if-no-files-found: ignore
           retention-days: 14

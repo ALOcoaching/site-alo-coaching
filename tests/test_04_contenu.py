@@ -85,19 +85,24 @@ def test_blog_article_has_content(page, base_url):
 def test_faq_has_questions(page, base_url):
     """La page FAQ doit avoir des questions dépliables."""
     page.goto(f"{base_url}/faq.html")
-    questions = page.locator(".faq-question, .accordion-header, details summary, [class*='faq'] span")
+    questions = page.locator("details.faq-item > summary.faq-question")
     assert questions.count() >= 5, "Au moins 5 questions FAQ"
 
 
 def test_faq_click_opens_answer(page, base_url):
-    """Cliquer sur une question FAQ doit révéler la réponse."""
+    """Le clic révèle la réponse associée, puis la masque au second clic."""
     page.goto(f"{base_url}/faq.html")
-    first_question = page.locator(".faq-question, .accordion-header, details summary").first
-    first_question.click()
-    page.wait_for_timeout(500)
-    # Après clic, du contenu supplémentaire doit être visible
-    visible_text = page.locator("body").inner_text()
-    assert len(visible_text) > 200
+    item = page.locator("details.faq-item").first
+    question = item.locator("summary")
+    answer = item.locator(".faq-answer")
+    expect(answer).to_be_hidden()
+    assert not item.evaluate("(item) => item.open")
+    question.click()
+    expect(answer).to_be_visible()
+    assert item.evaluate("(item) => item.open")
+    question.click()
+    expect(answer).to_be_hidden()
+    assert not item.evaluate("(item) => item.open")
 
 
 # ══════════════════════════════════════════════════════════════
