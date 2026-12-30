@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <meta property="og:image" content="https://aloformationcoaching.netlify.app/img/logo-alo.png">
 </head>
 <body>
@@ -58,16 +58,17 @@
           <p>Le manager agit dans un cadre de responsabilité. Il fixe ou décline des objectifs, organise les moyens, arbitre, décide, mobilise les personnes et répond des résultats. Il peut écouter, former ou coacher ponctuellement dans sa manière de manager, mais il conserve son rôle hiérarchique et ses responsabilités.</p>
         </section>
         <section>
-          <h2>Un repère simple pour visualiser les différences</h2>
-          <div class="table-responsive">
-            <table>
-              <thead><tr><th>Posture</th><th>Contribution principale</th><th>Question caractéristique</th></tr></thead>
+          <h2 id="postures-comparison">Un repère simple pour visualiser les différences</h2>
+          <p class="table-scroll-hint">Sur petit écran, faites défiler le tableau horizontalement.</p>
+          <div class="table-responsive" role="region" aria-labelledby="postures-comparison" tabindex="0">
+            <table class="postures-table">
+              <thead><tr><th scope="col">Posture</th><th scope="col">Contribution principale</th><th scope="col">Question caractéristique</th></tr></thead>
               <tbody>
-                <tr><td>Psychologue</td><td>Comprendre et accompagner la santé psychique</td><td>Que se passe-t-il sur le plan psychologique ?</td></tr>
-                <tr><td>Formateur</td><td>Transmettre et faire apprendre</td><td>Que devez-vous savoir ou savoir faire ?</td></tr>
-                <tr><td>Consultant</td><td>Analyser et recommander</td><td>Que révèle la situation et que préconiser ?</td></tr>
-                <tr><td>Coach</td><td>Faire réfléchir et faire émerger</td><td>Qu'est-ce qui devient possible pour vous ?</td></tr>
-                <tr><td>Manager</td><td>Orienter, décider et obtenir des résultats</td><td>Quel cap prendre et comment agir ensemble ?</td></tr>
+                <tr><th scope="row">Psychologue</th><td>Comprendre et accompagner la santé psychique</td><td>Que se passe-t-il sur le plan psychologique ?</td></tr>
+                <tr><th scope="row">Formateur</th><td>Transmettre et faire apprendre</td><td>Que devez-vous savoir ou savoir faire ?</td></tr>
+                <tr><th scope="row">Consultant</th><td>Analyser et recommander</td><td>Que révèle la situation et que préconiser ?</td></tr>
+                <tr><th scope="row">Coach</th><td>Faire réfléchir et faire émerger</td><td>Qu'est-ce qui devient possible pour vous ?</td></tr>
+                <tr><th scope="row">Manager</th><td>Orienter, décider et obtenir des résultats</td><td>Quel cap prendre et comment agir ensemble ?</td></tr>
               </tbody>
             </table>
           </div>

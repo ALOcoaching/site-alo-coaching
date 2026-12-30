@@ -1788,3 +1788,101 @@ section {
   .about-identity .about-photo-real { max-width: 240px; }
   .about-brand-mark { width: 156px; }
 }
+
+/* --- FAQ : accordéons natifs, utilisables sans JavaScript --- */
+.faq-section { padding: clamp(2.5rem, 5vw, 4rem) 0; background: var(--gray-50); }
+.faq-section > .container { max-width: 1000px; }
+.faq-category + .faq-category { margin-top: 2.8rem; }
+.faq-category h2 { margin: 0 0 1.15rem; }
+.faq-list { display: grid; gap: .75rem; }
+.faq-item {
+  min-width: 0; border: 1px solid var(--gray-300);
+  border-radius: var(--radius); background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.faq-item[open] { border-color: var(--gold-dark); }
+.faq-question {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; width: 100%; padding: 1rem 1.25rem;
+  font: inherit; font-size: 1rem; font-weight: 650;
+  line-height: 1.45; color: var(--navy); text-align: left;
+  cursor: pointer; list-style: none; border-radius: var(--radius);
+}
+.faq-question::-webkit-details-marker { display: none; }
+.faq-question::marker { content: ""; }
+.faq-question:hover { background: var(--gray-50); }
+.faq-question:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: -3px; }
+.faq-question > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.faq-icon {
+  display: grid; place-items: center; flex: 0 0 2rem;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  background: #f4e9d1; color: #694d20; font-size: 1.3rem; line-height: 1;
+}
+.faq-icon::before { content: "+"; }
+.faq-item[open] .faq-icon::before { content: "−"; }
+.faq-item[open] .faq-question { background: #fbf8f0; border-radius: var(--radius) var(--radius) 0 0; }
+.faq-answer { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid var(--gray-200); }
+.faq-answer p + p { margin-top: .75rem; }
+
+/* --- Articles du blog : rythme éditorial, largeur de lecture et tableaux --- */
+.article-page .page-header h1 { max-width: 960px; margin-inline: auto; font-size: clamp(1.7rem, 4vw, 2.8rem); }
+.article-page .page-header .article-meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .5rem 1.25rem; margin-bottom: 1rem; color: #e2e8ef; font-size: .88rem;
+}
+.article-page .page-header .article-category { color: #f3cd78; font-weight: 600; }
+.article-page .page-header .article-excerpt { max-width: 780px; }
+.article-content { padding: clamp(2rem, 5vw, 4rem) 0; }
+.article-content .container-narrow { max-width: 1040px; }
+.article-content section { padding: 0; margin-bottom: 2.75rem; }
+.article-content h2 { margin: 0 0 1.1rem; font-size: clamp(1.55rem, 3.2vw, 2rem); }
+.article-content h3 { margin: 1.5rem 0 .65rem; }
+.article-content h4 { margin: 1.2rem 0 .55rem; }
+.article-content p { margin: 0 0 .9rem; }
+.article-content ul, .article-content ol { margin: .75rem 0 1rem; padding-left: 1.6rem; }
+.article-content ul { list-style: disc; }
+.article-content li { margin-bottom: .35rem; }
+.article-content .table-responsive {
+  width: 100%; min-width: 0; max-width: 100%; overflow-x: auto;
+  margin: 1rem 0 1.25rem; border: 1px solid var(--gray-300);
+  border-radius: var(--radius); background: var(--white); overscroll-behavior-x: contain;
+}
+.article-content .table-responsive:focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
+.article-content .table-responsive table {
+  width: 100%; min-width: 620px; border-collapse: collapse;
+  font-size: .95rem; line-height: 1.5; margin: 0 !important;
+}
+.article-content .table-responsive th, .article-content .table-responsive td {
+  padding: .85rem 1rem; text-align: left; vertical-align: top;
+  white-space: normal; overflow-wrap: anywhere; border-bottom: 1px solid var(--gray-200);
+}
+.article-content .postures-table { table-layout: fixed; }
+.article-content .postures-table thead th {
+  background: var(--navy); color: var(--white); font-weight: 650;
+  border-bottom: 2px solid var(--gold);
+}
+.article-content .postures-table thead th:first-child { width: 21%; }
+.article-content .postures-table thead th:nth-child(2) { width: 37%; }
+.article-content .postures-table thead th:nth-child(3) { width: 42%; }
+.article-content .postures-table tbody th { color: var(--navy); font-weight: 650; }
+.article-content .postures-table tbody tr:nth-child(even) { background: var(--gray-50); }
+.article-content .postures-table tbody tr:last-child > * { border-bottom: 0; }
+.article-content .table-scroll-hint { display: none; }
+.article-content .article-conclusion {
+  padding: clamp(1rem, 3vw, 1.75rem); border-left: 4px solid var(--gold-dark);
+  border-radius: var(--radius); background: var(--gray-50);
+}
+.article-content .article-cta {
+  margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem);
+  background: var(--navy); color: var(--white); border-radius: var(--radius-lg);
+}
+.article-content .article-cta h3 { color: var(--white); margin-top: 0; }
+.article-content .article-cta .btn { margin: .35rem .5rem .35rem 0; white-space: normal; max-width: 100%; }
+@media (max-width: 700px) {
+  .article-content .table-scroll-hint { display: block; font-size: .85rem; color: var(--text-light); margin-bottom: .25rem; }
+  .article-content section { margin-bottom: 2rem; }
+  .faq-question { padding: .9rem 1rem; }
+  .faq-answer { padding: .9rem 1rem 1rem; }
+}
+/* Le contenu fermé ne participe ni au rendu ni à la navigation au clavier. */
+.faq-item:not([open]) .faq-answer { display: none; }
