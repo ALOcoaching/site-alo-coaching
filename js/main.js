@@ -1,5 +1,5 @@
 /* ============================================
-   ALO Coaching & Formation — Scripts
+   ALO Formation & Coaching — Scripts
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
